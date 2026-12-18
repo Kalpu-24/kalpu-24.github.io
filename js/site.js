@@ -56,6 +56,90 @@
       const el = location.hash.startsWith("#work-") && document.getElementById(location.hash.slice(1));
       if (el) { measure(); goTo(el); }
     };
+    /* ---- Stops: the hero, then each project in the reel ----------------
+       From the top of the page to the last project, one wheel notch, swipe or key press
+       glides to the next stop instead of scrolling freely. Past the last project the page
+       scrolls normally again. Only while the reel runs sideways (wide screens, motion on). */
+    const stops = () => {
+      const top = reel.getBoundingClientRect().top + scrollY;
+      return [0, ...panels.map((el) => Math.round(top + Math.min(travel, el.offsetLeft)))];
+    };
+    let glide = null;
+    const glideTo = (to) => {
+      cancelAnimationFrame(glide?.raf);
+      const from = scrollY;
+      const span = Math.abs(to - from);
+      if (span < 2) { glide = null; return; }
+      const time = Math.min(900, 520 + span * 0.12);
+      const t0 = performance.now();
+      const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+      glide = {};
+      const step = (now) => {
+        const t = Math.min(1, (now - t0) / time);
+        scrollTo({ top: from + (to - from) * ease(t), behavior: "instant" });
+        if (t < 1) glide.raf = requestAnimationFrame(step);
+        else glide = null;
+      };
+      glide.raf = requestAnimationFrame(step);
+    };
+    const stopGlide = () => { if (glide) { cancelAnimationFrame(glide.raf); glide = null; } };
+    // Where one step in this direction goes from here, or null to let the page scroll itself.
+    const next = (dir, dy = 0) => {
+      const s = stops();
+      const last = s.at(-1);
+      const y = scrollY;
+      if (dir > 0) return y >= last - 1 ? null : s.find((v) => v > y + 1);
+      if (y > last + 1) return y + dy > last ? null : last;
+      return [...s].reverse().find((v) => v < y - 1) ?? null;
+    };
+    let lastWheel = 0;
+    let spent = false; // one gesture (a trackpad swipe and its momentum) moves one stop
+    addEventListener("wheel", (e) => {
+      if (!on || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
+      const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      const to = next(Math.sign(dy), dy);
+      if (to == null) return;
+      e.preventDefault();
+      const t = performance.now();
+      if (t - lastWheel > 160) spent = false;
+      lastWheel = t;
+      if (glide || spent) return;
+      spent = true;
+      glideTo(to);
+    }, { passive: false });
+    addEventListener("keydown", (e) => {
+      if (!on || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.target.closest?.("input, textarea, select, button, [contenteditable], dialog")) return;
+      const down = ["ArrowDown", "PageDown"].includes(e.key) || (e.key === " " && !e.shiftKey);
+      const up = ["ArrowUp", "PageUp"].includes(e.key) || (e.key === " " && e.shiftKey);
+      if (!down && !up) return;
+      const to = next(down ? 1 : -1, down ? 1 : -innerHeight);
+      if (to == null) return;
+      e.preventDefault();
+      if (!glide) glideTo(to);
+    });
+    // Left between two stops (scrollbar, touch, a link): settle on the nearer one, leaning
+    // the way the page was going.
+    let rest = 0, prevY = scrollY, heading = 0;
+    addEventListener("scroll", () => {
+      heading = Math.sign(scrollY - prevY) || heading;
+      prevY = scrollY;
+      if (!on || glide) return;
+      clearTimeout(rest);
+      rest = setTimeout(() => {
+        if (glide || !on) return;
+        const s = stops();
+        const y = scrollY;
+        if (y <= 1 || y >= s.at(-1) - 1 || s.some((v) => Math.abs(v - y) < 2)) return;
+        const i = s.findIndex((v) => v > y);
+        const a = s[i - 1], b = s[i];
+        const f = (y - a) / (b - a);
+        glideTo(heading > 0 ? (f > 0.2 ? b : a) : (f < 0.8 ? a : b));
+      }, 180);
+    }, { passive: true });
+    addEventListener("pointerdown", stopGlide);
+    addEventListener("touchstart", stopGlide, { passive: true });
+
     addEventListener("scroll", move, { passive: true });
     addEventListener("resize", measure);
     addEventListener("hashchange", fromHash);
@@ -238,8 +322,14 @@
         return;
       }
       if (e.type === "pointercancel") return;
-      const r = $("img", track.children[pos]).getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) box.close();
+      // The img box fills the slide; the picture itself is drawn centred inside it at its own shape.
+      const im = $("img", track.children[pos]);
+      const b = im.getBoundingClientRect();
+      const nw = im.naturalWidth || info[at].w, nh = im.naturalHeight || info[at].h;
+      const fit = Math.min(b.width / nw, b.height / nh);
+      const w = nw * fit, h = nh * fit;
+      const left = b.left + (b.width - w) / 2, top = b.top + (b.height - h) / 2;
+      if (e.clientX < left || e.clientX > left + w || e.clientY < top || e.clientY > top + h) box.close();
     };
     stage.addEventListener("pointerup", release);
     stage.addEventListener("pointercancel", release);
