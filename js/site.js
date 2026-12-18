@@ -238,8 +238,14 @@
         return;
       }
       if (e.type === "pointercancel") return;
-      const r = $("img", track.children[pos]).getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) box.close();
+      // The img box fills the slide; the picture itself is drawn centred inside it at its own shape.
+      const im = $("img", track.children[pos]);
+      const b = im.getBoundingClientRect();
+      const nw = im.naturalWidth || info[at].w, nh = im.naturalHeight || info[at].h;
+      const fit = Math.min(b.width / nw, b.height / nh);
+      const w = nw * fit, h = nh * fit;
+      const left = b.left + (b.width - w) / 2, top = b.top + (b.height - h) / 2;
+      if (e.clientX < left || e.clientX > left + w || e.clientY < top || e.clientY > top + h) box.close();
     };
     stage.addEventListener("pointerup", release);
     stage.addEventListener("pointercancel", release);
