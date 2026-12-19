@@ -29,7 +29,7 @@ export const profile = {
     { label: "Telegram", url: "https://t.me/kalpu_24" },
   ],
   // The line under the headline at the top of the home page.
-  lede: "Programmer at Shortgun Games, working on Roll 'Em Out.",
+  lede: "Minesweeper you walk through. Snake in your wallpaper. Gravity that flips. That kind of thing.",
   about: {
     punch: "I'm Kalp, and I like turning game ideas into things you can play.",
     paragraphs: [
