@@ -192,6 +192,22 @@
     show();
   }
 
+  /* ---- The web build: loads into the frame only when asked ---------------- */
+  const playGo = $("#play-go");
+  playGo?.addEventListener("click", (e) => {
+    // The game's threads need an isolated page (the COOP and COEP headers, which Cloudflare adds to this page).
+    // Without them the link opens the game on itch.io instead.
+    if (!crossOriginIsolated || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const game = document.createElement("iframe");
+    game.title = "Boom Corp., playable in the browser";
+    game.allow = "cross-origin-isolated; fullscreen; autoplay; gamepad; keyboard-map";
+    game.src = playGo.dataset.embed;
+    $("#play-stage .frame__pic").append(game);
+    playGo.remove();
+    game.focus();
+  });
+
   /* ---- Screenshot viewer ------------------------------------------------- */
   const box = $("#lightbox");
   const shots = $$("[data-shot]");

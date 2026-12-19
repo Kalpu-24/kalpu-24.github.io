@@ -299,6 +299,21 @@ a.lead__item:hover .fig { color: var(--accent); }
 .nextup .pair { font-size: clamp(2rem, 3.4vw, 2.8rem); }
 .project .foot { margin-top: 0; }
 
+/* The web build, in the same frame as every other picture ----------- */
+.play .block__head { position: static; }
+.play__stage, .play__keys { grid-column: 1 / -1; }
+.play__stage { position: relative; display: grid; place-items: center; justify-self: center; width: min(100% - 1.75rem, (100svh - var(--top) - 9rem) * 16 / 9); }
+.play__stage > * { grid-area: 1 / 1; }
+.play__stage .frame { aspect-ratio: 16 / 9; }
+.play__stage .btn { z-index: 1; }
+.play__stage .btn:hover { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
+.play__stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--ink); }
+.play__keys { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
+.play__keys dt { font: 600 0.66rem var(--slab); letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent); }
+.play__keys dd { font-size: 0.95rem; font-weight: 700; }
+/* The game needs a mouse and keyboard, so phones and tablets keep the trailer and the download. */
+@media (hover: none) and (pointer: coarse) { .play, .btn--play { display: none; } }
+
 /* Playable versions ------------------------------------------------ */
 .toy .block__head { position: static; }
 .toy__stats { display: flex; flex-wrap: wrap; gap: 8px 30px; }
