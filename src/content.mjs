@@ -44,14 +44,14 @@ export const headlineStats = [
   { v: "7k+", l: "Google Play installs", to: "snakewall" },
 ];
 
-/* Experience and education, newest first. */
+/* Experience and education, oldest first. */
 export const timeline = [
-  { when: "Jan 2026 – present", what: "Programmer, Shortgun Games", detail: "Inventory, settings and UI on Roll 'Em Out, a four-player co-op adventure on Steam.", to: "rollemout" },
-  { when: "Aug 2025", what: "Overall winner, Druid Mechanics Game Jam 2025", detail: "Boom Corp., designed, built and released solo in nine days.", to: "boomcorp" },
-  { when: "May 2025", what: "Released The Gravity Flip", detail: "A ten-level gravity platformer in C++, on itch.io.", to: "tgf" },
-  { when: "Jan – Apr 2025", what: "Unreal Engine 5 – Gameplay Ability System – Top Down RPG", detail: "Udemy course, completed as AuraRPG on a newer engine version than the course used.", to: "aurarpg" },
-  { when: "Jan 2025", what: "Published SnakeWall on Google Play", detail: "An open-source Android live wallpaper you can play.", to: "snakewall" },
   { when: "2022 – 2026", what: "B.Tech, Computer Science and Engineering", detail: "Uka Tarsadia University, Gujarat." },
+  { when: "Jan 2025", what: "Published SnakeWall on Google Play", detail: "An open-source Android live wallpaper you can play.", to: "snakewall" },
+  { when: "Jan – Apr 2025", what: "Unreal Engine 5 – Gameplay Ability System – Top Down RPG", detail: "Udemy course, completed as AuraRPG on a newer engine version than the course used.", to: "aurarpg" },
+  { when: "May 2025", what: "Released The Gravity Flip", detail: "A ten-level gravity platformer in C++, on itch.io.", to: "tgf" },
+  { when: "Aug 2025", what: "Overall winner, Druid Mechanics Game Jam 2025", detail: "Boom Corp., designed, built and released solo in nine days.", to: "boomcorp" },
+  { when: "Jan 2026 – present", what: "Programmer, Shortgun Games", detail: "Inventory, settings and UI on Roll 'Em Out, a four-player co-op adventure on Steam.", to: "rollemout" },
 ];
 
 /*
