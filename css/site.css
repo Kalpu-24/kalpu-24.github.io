@@ -187,16 +187,20 @@ a.lead__item:hover .fig { color: var(--accent); }
 /* Toolbox ---------------------------------------------------------- */
 .toolbox { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(32px, 6vw, 6rem); align-items: start; margin-top: clamp(96px, 14vw, 12.5rem); }
 .toolbox__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 2.5rem 2.25rem; }
-/* The first group (Unreal Engine 5) is much the longest: let it run down two rows so the short
-   groups stack beside it instead of leaving a gap under it. */
-.toolbox__grid { grid-auto-flow: row dense; }
-.tool:first-child { grid-row: span 2; }
+/* Two columns: the long first group (Unreal Engine 5) on the left, the short groups stacked
+   together on the right. The last row takes any spare height, so the stack stays tight. */
+@media (min-width: 541px) {
+  .toolbox__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; }
+  .tool:first-child { grid-row: 1 / span 3; }
+}
 .tool h3 { padding-bottom: 0.75rem; border-bottom: var(--line); font: 800 1.35rem/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; }
 .tool > ul { margin-top: 0.75rem; }
 .tool li { padding: 4px 0; font-size: 0.95rem; }
 .tool li ul { margin: 4px 0 6px; padding-left: 14px; border-left: 1px solid var(--mist); }
 .tool li li { color: var(--body); }
-.tool > ul > li > .skill { font-weight: 700; }
+/* Bold only for a sub-heading (an item with its own list); plain items read the same everywhere. */
+.tool > ul > li:has(> ul) > .skill { font-weight: 700; }
+.tool > ul > li:not(:has(> ul)) { color: var(--body); }
 
 /* Footer ----------------------------------------------------------- */
 .foot { margin-top: clamp(96px, 14vw, 12.5rem); padding-block: clamp(56px, 8vw, 6.875rem) 1.875rem; background: var(--ink); color: #fff; --accent: var(--fill); }
