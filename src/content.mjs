@@ -77,11 +77,13 @@ export const skills = [
   { id: "java", label: "Java", parent: "android", in: ["snakewall"] },
   { id: "wallpaper", label: "WallpaperService and Canvas", parent: "java", in: ["snakewall"] },
 
-  { id: "ship", label: "Shipping", in: ["rollemout", "boomcorp", "tgf", "snakewall"] },
+  { id: "ship", label: "Release", in: ["rollemout", "boomcorp", "tgf", "snakewall"] },
   { id: "stores", label: "Steam, itch.io, Google Play", parent: "ship", in: ["rollemout", "boomcorp", "tgf", "snakewall"] },
   { id: "perf", label: "Build size and performance passes", parent: "ship", in: ["boomcorp", "tgf"] },
-  { id: "git", label: "Git, Git LFS, GitHub Actions", parent: "ship", in: ["boomcorp", "snakewall"] },
-  { id: "art", label: "Blender, Photoshop", parent: "ship", in: ["boomcorp", "tgf"] },
+
+  { id: "tools", label: "Tools", in: ["boomcorp", "tgf", "snakewall"] },
+  { id: "git", label: "Git, Git LFS, GitHub Actions", parent: "tools", in: ["boomcorp", "snakewall"] },
+  { id: "art", label: "Blender, Photoshop", parent: "tools", in: ["boomcorp", "tgf"] },
 ];
 
 export const projects = [
