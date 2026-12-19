@@ -193,12 +193,14 @@
   }
 
   /* ---- The web build: loads into the frame only when asked ---------------- */
-  const playGo = $("#play-go");
-  playGo?.addEventListener("click", (e) => {
-    // The game's threads need an isolated page (the COOP and COEP headers, which Cloudflare adds to this page).
-    // Without them the link opens the game on itch.io instead.
-    if (!crossOriginIsolated || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  // The game's threads need an isolated page (the COOP and COEP headers, which Cloudflare adds to this page).
+  // Without them the links open the game on itch.io instead.
+  const playHere = (e) => {
+    if (!crossOriginIsolated || e.ctrlKey || e.metaKey || e.shiftKey) return false;
     e.preventDefault();
+    return true;
+  };
+  const loadGame = (embed) => {
     const game = document.createElement("iframe");
     game.title = `${document.title.split(" — ")[0]}, playable in the browser`;
     game.allow = "cross-origin-isolated; fullscreen; autoplay; gamepad; keyboard-map";
@@ -208,9 +210,51 @@
     wait.setAttribute("role", "status");
     wait.textContent = "Loading…";
     game.addEventListener("load", () => { wait.remove(); game.classList.add("is-ready"); game.focus(); }, { once: true });
-    game.src = playGo.dataset.embed;
+    game.src = embed;
+    return { game, wait };
+  };
+
+  const playGo = $("#play-go");
+  playGo?.addEventListener("click", (e) => {
+    if (!playHere(e)) return;
+    const { game, wait } = loadGame(playGo.dataset.embed);
     playGo.replaceWith(wait);
     $("#play-stage .frame__pic").append(game);
+  });
+
+  /* On phones and tablets the game covers the whole screen, with a button to leave it. */
+  const playTouch = $("#play-touch");
+  playTouch?.addEventListener("click", async (e) => {
+    if (!playHere(e)) return;
+    const { game, wait } = loadGame(playTouch.dataset.embed);
+    const full = document.createElement("div");
+    full.className = "play__full";
+    full.setAttribute("role", "dialog");
+    full.setAttribute("aria-modal", "true");
+    full.setAttribute("aria-label", game.title);
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "lightbox__btn";
+    close.setAttribute("aria-label", "Close the game");
+    close.textContent = "✕";
+    close.addEventListener("click", () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      full.remove();
+      root.classList.remove("is-playing");
+      playTouch.focus();
+    });
+    full.append(wait, close);
+    document.body.append(full);
+    root.classList.add("is-playing");
+    // iPhones have neither of these: there the game fills the page and asks for the phone to be turned.
+    const turn = async () => {
+      await full.requestFullscreen({ navigationUI: "hide" });
+      await screen.orientation.lock("landscape");
+    };
+    // Some browsers never answer the request, so it gets a moment and then the game starts anyway.
+    await Promise.race([turn().catch(() => {}), new Promise((go) => setTimeout(go, 1500))]);
+    // Last, so the game starts at its final size and on a phone that is already sideways.
+    wait.after(game);
   });
 
   /* ---- Screenshot viewer ------------------------------------------------- */

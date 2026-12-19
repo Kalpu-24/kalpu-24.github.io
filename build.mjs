@@ -235,7 +235,7 @@ projects.forEach((p, i) => {
     <p class="eyebrow fade">${esc(p.kind)} · ${esc(p.year)}</p>
     ${pair(p.name, p.fact, "h1", "pair--xl")}
     <p class="lede fade">${esc(p.pitch)}</p>
-    <div class="actions late">${p.play ? btn("Play now", "#play", "btn--solid btn--play") : ""}${p.play?.touch ? btn("Play now", p.play.url, "btn--solid btn--touch") : ""}${p.links.map((l, k) => btn(l.label, l.url, k ? "btn--quiet" : "")).join("")}</div>
+    <div class="actions late">${p.play ? btn("Play now", "#play", "btn--solid btn--play") : ""}${p.play?.touch ? `<a class="btn btn--solid btn--touch" id="play-touch" href="${esc(p.play.url)}"${ext(p.play.url)} data-embed="${esc(p.play.embed)}">Play now ${arrow}</a>` : ""}${p.links.map((l, k) => btn(l.label, l.url, k ? "btn--quiet" : "")).join("")}</div>
     ${p.video ? `<p class="phero__note late">${esc(p.video.caption)} Tap the phone to pause.</p>` : ""}
   </div>
   ${p.video
