@@ -6,7 +6,8 @@ import { createHash } from "node:crypto";
 import { profile, headlineStats, timeline, skills, projects } from "./src/content.mjs";
 
 const here = (p) => new URL(p, import.meta.url);
-const versioned = (path) => `${path}?v=${createHash("sha1").update(readFileSync(here(path))).digest("hex").slice(0, 8)}`;
+/* Hashed without carriage returns, so a Windows checkout gives the same links as any other. */
+const versioned = (path) => `${path}?v=${createHash("sha1").update(readFileSync(here(path), "utf8").replace(/\r/g, "")).digest("hex").slice(0, 8)}`;
 const BASE = "https://kalpshah.dev/";
 const FONTS = "https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;800;900&family=Sofia+Sans:wght@400;500;700&family=Zilla+Slab:ital,wght@0,400;0,500;0,600;1,400&display=swap";
 
@@ -234,7 +235,7 @@ projects.forEach((p, i) => {
     <p class="eyebrow fade">${esc(p.kind)} · ${esc(p.year)}</p>
     ${pair(p.name, p.fact, "h1", "pair--xl")}
     <p class="lede fade">${esc(p.pitch)}</p>
-    <div class="actions late">${p.links.map((l, k) => btn(l.label, l.url, k ? "btn--quiet" : "")).join("")}</div>
+    <div class="actions late">${p.play ? btn("Play now", "#play", "btn--solid btn--play") : ""}${p.links.map((l, k) => btn(l.label, l.url, k ? "btn--quiet" : "")).join("")}</div>
     ${p.video ? `<p class="phero__note late">${esc(p.video.caption)} Tap the phone to pause.</p>` : ""}
   </div>
   ${p.video
@@ -259,7 +260,17 @@ projects.forEach((p, i) => {
   ${p.stats.map((s) => `<div class="number">${figure(s.v)}<span>${esc(s.l)}</span></div>`).join("\n  ")}
 </section>
 
-${block("The", "short version", `<ul class="highlights">${p.highlights.map((h, k) => `<li><b>${num(k)}</b>${esc(h)}</li>`).join("")}</ul><div class="prose prose--lead">${paras(p.overview)}</div>`)}
+${p.play ? `<section class="block wrap scene play" id="play">
+  <span class="ln"></span>
+  <div class="block__head">${pair("Play it", "right here")}<p>${esc(p.play.text)}</p></div>
+  <div class="play__stage" id="play-stage">
+    ${frame(img(p, p.play.shot), "is-colour")}
+    <a class="btn btn--solid late" id="play-go" href="${esc(p.play.url)}"${ext(p.play.url)} data-embed="${esc(p.play.embed)}">Play in browser ${arrow}</a>
+  </div>
+  <dl class="play__keys fade">${p.play.controls.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+</section>
+
+` : ""}${block("The", "short version", `<ul class="highlights">${p.highlights.map((h, k) => `<li><b>${num(k)}</b>${esc(h)}</li>`).join("")}</ul><div class="prose prose--lead">${paras(p.overview)}</div>`)}
 
 ${p.toy ? `<section class="block wrap scene toy" id="toy" data-kind="${p.toy.kind}">
   <span class="ln"></span>

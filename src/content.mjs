@@ -166,11 +166,19 @@ export const projects = [
     period: "3 – 11 Aug 2025",
     status: "Released on itch.io · v1.2", // source: itch.io page
     engine: "Unreal Engine 5.6 · Blueprints", // source: BoomCorp.uproject
-    platform: "Windows",
+    platform: "Windows · Web browser",
     links: [
       { label: "Download", note: "itch.io", url: "https://kryoxx-studio.itch.io/boom-corp" },
       { label: "Watch the trailer", note: "YouTube", url: "https://www.youtube.com/watch?v=o26X81-yo5w" },
     ],
+    // itch.io's embed of the web build. The number is the itch.io upload: a newly added upload gets a new one.
+    play: {
+      embed: "https://itch.io/embed-upload/21598348?color=141414",
+      url: "https://kryoxx-studio.itch.io/boom-corp",
+      shot: 1,
+      text: "The full game, running in your browser on WebGPU. It looks best in Chrome or Edge on a computer. The first start downloads the game, then your browser keeps it.",
+      controls: [["WASD", "Move"], ["Mouse", "Look"], ["Left click", "Clear a tile"], ["Right click", "Scan"], ["Space", "Jump"]], // source: itch.io page
+    },
     highlights: [
       "Overall winner of the Druid Mechanics Game Jam 2025",
       "Designed, built and released solo in nine days, entirely in Blueprints",
