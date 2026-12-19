@@ -31,9 +31,9 @@ export const profile = {
   // The line under the headline at the top of the home page.
   lede: "Programmer at Shortgun Games, working on Roll 'Em Out.",
   about: {
-    punch: "I make small games and ship them.",
+    punch: "I'm Kalp, and I like turning game ideas into things you can play.",
     paragraphs: [
-      "My own games go out as Kryoxx Studio.",
+      "Mostly in Unreal Engine, with C++ and Blueprints. My own games go out as Kryoxx Studio.",
     ],
   },
 };
