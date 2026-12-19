@@ -33,8 +33,7 @@ export const profile = {
   about: {
     punch: "I make small games and ship them.",
     paragraphs: [
-      "At Shortgun Games I program the inventory, settings and UI for Roll 'Em Out, a four-player co-op game on Steam.",
-      "On my own I've made a minesweeper you walk through, a gravity platformer, an ability-system RPG, and a snake game that lives in your phone's wallpaper. That work goes out under the name Kryoxx Studio.",
+      "My own games go out as Kryoxx Studio.",
     ],
   },
 };
