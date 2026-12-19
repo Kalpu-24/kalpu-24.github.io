@@ -313,8 +313,9 @@ a.lead__item:hover .fig { color: var(--accent); }
 .play__keys { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
 .play__keys dt { font: 600 0.66rem var(--slab); letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent); }
 .play__keys dd { font-size: 0.95rem; font-weight: 700; }
-/* The game needs a mouse and keyboard, so phones and tablets keep the trailer and the download. */
-@media (hover: none) and (pointer: coarse) { .play, .btn--play { display: none; } }
+/* The frame is too small to play in on phones and tablets. A game with touch controls links to itch.io there instead. */
+.btn--touch { display: none; }
+@media (hover: none) and (pointer: coarse) { .play, .btn--play { display: none; } .btn--touch { display: inline-flex; } }
 
 /* Playable versions ------------------------------------------------ */
 .toy .block__head { position: static; }
