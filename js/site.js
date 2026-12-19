@@ -200,7 +200,7 @@
     if (!crossOriginIsolated || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     const game = document.createElement("iframe");
-    game.title = "Boom Corp., playable in the browser";
+    game.title = `${document.title.split(" — ")[0]}, playable in the browser`;
     game.allow = "cross-origin-isolated; fullscreen; autoplay; gamepad; keyboard-map";
     // The picture stays up, with a label, until itch.io has sent the game's own loading screen.
     const wait = document.createElement("span");

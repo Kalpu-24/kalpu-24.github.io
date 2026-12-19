@@ -282,10 +282,18 @@ export const projects = [
     period: "25 Apr – 10 May 2025", // source: previous site (start), itch.io release date (end)
     status: "Released on itch.io",
     engine: "Unreal Engine 5 · C++ · Blueprints",
-    platform: "Windows",
+    platform: "Windows · Web browser",
     links: [
       { label: "Download", note: "itch.io", url: "https://kryoxx-studio.itch.io/the-gravity-flip" },
     ],
+    // itch.io's embed of the web build. The number is the itch.io upload: a newly added upload gets a new one.
+    play: {
+      embed: "https://itch.io/embed-upload/21611286?color=141414",
+      url: "https://kryoxx-studio.itch.io/the-gravity-flip",
+      shot: 1,
+      text: "The full game, running in your browser on WebGPU. It runs best in Chrome or Edge on a computer. The first start downloads the game, then your browser keeps it.",
+      controls: [["A / D", "Move"], ["Space", "Jump"], ["E", "Turn 90° clockwise"], ["Q", "Turn 90° back"], ["F", "Flip 180°"]], // source: FlipPlayerController.cpp, IMC_ThirdPersonControls
+    },
     highlights: [
       "Four-way gravity with 90° and 180° turns, written in C++",
       "Camera, controls and physics props all follow the gravity direction",
