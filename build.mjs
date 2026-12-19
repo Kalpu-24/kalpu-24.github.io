@@ -153,7 +153,7 @@ page({
   <div class="hero__text">
     <p class="eyebrow fade">${esc(profile.name)} · ${esc(profile.role)}</p>
     ${pair(headA, headB, "h1", "pair--xl")}
-    <p class="lede fade">${esc(profile.about.punch)}</p>
+    <p class="lede fade">${esc(profile.lede)}</p>
     <div class="actions late">${btn("See the work", "#work")}</div>
   </div>
   <div class="hero__orn late" aria-hidden="true">${orn}</div>

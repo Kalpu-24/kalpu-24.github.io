@@ -28,11 +28,13 @@ export const profile = {
     { label: "itch.io", url: "https://kryoxx-studio.itch.io/" },
     { label: "Telegram", url: "https://t.me/kalpu_24" },
   ],
+  // The line under the headline at the top of the home page.
+  lede: "Programmer at Shortgun Games, working on Roll 'Em Out.",
   about: {
-    punch: "A game developer figuring it out, one idea at a time.",
+    punch: "I make small games and ship them.",
     paragraphs: [
-      "I didn't start building things because I had a plan. I just couldn't stop thinking about how cool it would be if this existed.",
-      "I make things out of curiosity, emotion, and the hope that someone out there will feel something too. My solo work goes out under the name Kryoxx Studio.",
+      "At Shortgun Games I program the inventory, settings and UI for Roll 'Em Out, a four-player co-op game on Steam.",
+      "On my own I've made a minesweeper you walk through, a gravity platformer, an ability-system RPG, and a snake game that lives in your phone's wallpaper. That work goes out under the name Kryoxx Studio.",
     ],
   },
 };
