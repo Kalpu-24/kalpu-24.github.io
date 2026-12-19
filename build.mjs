@@ -203,7 +203,7 @@ page({
 <section class="path wrap scene" id="path">
   <div class="path__head">${pair("The path", "so far")}<span class="late">${orn}</span></div>
   <ol class="path__list">
-    ${timeline.map((t) => `<li><span class="path__when">${esc(t.when)}</span><div><strong>${t.to ? `<a href="${t.to}.html">${esc(t.what)}</a>` : esc(t.what)}</strong><p>${esc(t.detail)}</p></div></li>`).join("\n    ")}
+    ${timeline.map((t, i) => `<li style="--i:${i}"${/present/i.test(t.when) ? ` class="is-now"` : ""}><span class="path__when">${esc(t.when)}</span><div><strong>${t.to ? `<a href="${t.to}.html">${esc(t.what)}</a>` : esc(t.what)}</strong><p>${esc(t.detail)}</p></div></li>`).join("\n    ")}
   </ol>
 </section>
 
