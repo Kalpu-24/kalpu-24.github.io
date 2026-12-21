@@ -64,9 +64,9 @@ function page({ file, title, description, body, id = "home" }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="theme-color" content="#ffffff">
-<link rel="canonical" href="${BASE}${file === "index.html" ? "" : file}">
+<link rel="canonical" href="${BASE}${file.replace(/(index)?\.html$/, "")}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="${BASE}${file === "index.html" ? "" : file}">
+<meta property="og:url" content="${BASE}${file.replace(/(index)?\.html$/, "")}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${BASE}${id === "home" ? "assets/og.jpg" : `assets/games/${id}/key.webp`}">
@@ -161,7 +161,7 @@ page({
 
 <section class="lead wrap scene" aria-label="Highlights">
   <span class="ln"></span>
-  ${headlineStats.map((n) => `<${n.to ? `a href="${n.to}.html"` : "div"} class="lead__item">${figure(n.v)}<span>${esc(n.l)}</span></${n.to ? "a" : "div"}>`).join("\n  ")}
+  ${headlineStats.map((n) => `<${n.to ? `a href="${n.to}"` : "div"} class="lead__item">${figure(n.v)}<span>${esc(n.l)}</span></${n.to ? "a" : "div"}>`).join("\n  ")}
 </section>
 
 <section class="reel" id="work" aria-label="Selected work">
@@ -173,15 +173,15 @@ page({
     <div class="reel__track" id="reel-track">
       ${projects.map((p, i) => `
       <article class="panel scene" style="${accent(p.id)}" id="work-${p.id}">
-        <a class="panel__art" href="${p.id}.html" tabindex="-1" aria-hidden="true">
+        <a class="panel__art" href="${p.id}" tabindex="-1" aria-hidden="true">
           ${frame(img(p, "key"), p.art.fit === "contain" ? "is-contain" : "")}${PANEL_PROP.has(p.id) ? `
           <img class="panel__prop" src="${img(p, "prop")}" alt="" loading="lazy">` : ""}
         </a>
         <div class="panel__text">
           <p class="eyebrow fade">${esc(p.kind)} · ${esc(p.year)}</p>
-          <h3 class="pair pair--lg"><a href="${p.id}.html"><span><i>${esc(p.name)}</i></span> <u class="mark"></u> <span><i>${esc(p.fact)}</i></span></a></h3>
+          <h3 class="pair pair--lg"><a href="${p.id}"><span><i>${esc(p.name)}</i></span> <u class="mark"></u> <span><i>${esc(p.fact)}</i></span></a></h3>
           <p class="fade">${esc(p.pitch)}</p>
-          <div class="actions late">${btn("View project", `${p.id}.html`)}</div>
+          <div class="actions late">${btn("View project", p.id)}</div>
         </div>
       </article>`).join("")}
     </div>
@@ -203,7 +203,7 @@ page({
 <section class="path wrap scene" id="path">
   <div class="path__head">${pair("The path", "so far")}<span class="late">${orn}</span></div>
   <ol class="path__list">
-    ${timeline.map((t) => `<li><span class="path__when">${esc(t.when)}</span><div><strong>${t.to ? `<a href="${t.to}.html">${esc(t.what)}</a>` : esc(t.what)}</strong><p>${esc(t.detail)}</p></div></li>`).join("\n    ")}
+    ${timeline.map((t) => `<li><span class="path__when">${esc(t.when)}</span><div><strong>${t.to ? `<a href="${t.to}">${esc(t.what)}</a>` : esc(t.what)}</strong><p>${esc(t.detail)}</p></div></li>`).join("\n    ")}
   </ol>
 </section>
 
@@ -305,11 +305,11 @@ ${p.notes?.length ? block("Notes", "and credits", `<div class="notes">${p.notes.
 <nav class="nextup wrap scene" aria-label="Next project" style="${accent(next.id)}">
   <span class="ln"></span>
   <article class="panel">
-    <a class="panel__art" href="${next.id}.html" tabindex="-1" aria-hidden="true">${frame(img(next, "key"), next.art.fit === "contain" ? "is-contain" : "")}</a>
+    <a class="panel__art" href="${next.id}" tabindex="-1" aria-hidden="true">${frame(img(next, "key"), next.art.fit === "contain" ? "is-contain" : "")}</a>
     <div class="panel__text">
       <p class="eyebrow fade">Next project<span class="nextup__kind"> · ${esc(next.kind)}</span></p>
-      <h2 class="pair"><a href="${next.id}.html"><span><i>${esc(next.name)}</i></span> <u class="mark"></u></a></h2>
-      <div class="actions late">${btn("View project", `${next.id}.html`)}</div>
+      <h2 class="pair"><a href="${next.id}"><span><i>${esc(next.name)}</i></span> <u class="mark"></u></a></h2>
+      <div class="actions late">${btn("View project", next.id)}</div>
     </div>
   </article>
 </nav>`,

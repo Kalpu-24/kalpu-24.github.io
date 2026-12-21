@@ -32,7 +32,7 @@ const theme = (p) => `--bg:${p.theme.bg};--surface:${p.theme.surface};--ink:${p.
 const FONTS = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&family=Jaro:opsz@6..72&family=Orbitron:wght@600..800&family=Pirata+One&family=Sour+Gummy:wght@500..700&display=swap";
 
 function page({ file, title, description, image, body, bodyClass = "", style = "", themeColor = "#07080a" }) {
-  const url = site.url + (file === "index.html" ? "" : file);
+  const url = site.url + file.replace(/(index)?\.html$/, "");
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -121,20 +121,20 @@ function home() {
   const github = profile.links.find((l) => l.label === "GitHub").url;
   const game = (p, i) => `
     <article class="slide${p.theme.bg > "#8" ? " slide--light" : ""}" style="${theme(p)}">
-      <a class="slide__art${p.art.fit === "wide" ? " slide__art--wide" : ""}" href="${p.id}.html" tabindex="-1" aria-hidden="true">${p.art.fit === "wide" ? `<span class="slide__blur" style="background-image:url('${img(p, p.art.src)}')"></span>` : ""}
+      <a class="slide__art${p.art.fit === "wide" ? " slide__art--wide" : ""}" href="${p.id}" tabindex="-1" aria-hidden="true">${p.art.fit === "wide" ? `<span class="slide__blur" style="background-image:url('${img(p, p.art.src)}')"></span>` : ""}
         <img${p.art.fit === "contain" ? ` class="is-contained"` : p.art.fit === "wide" ? ` class="is-wide"` : ""} src="${img(p, p.art.src)}" style="object-position:${p.art.fit === "wide" ? "50% 50%" : p.art.pos}" alt="" loading="${i ? "lazy" : "eager"}">
       </a>
       ${prop(p)}
       <div class="slide__info">
         <div class="slide__main">
           <p class="label">${String(i + 1).padStart(2, "0")} / ${esc(p.kind)} · ${esc(p.year)}</p>
-          <h3 class="slide__title"><a href="${p.id}.html">${esc(p.name)}</a></h3>
+          <h3 class="slide__title"><a href="${p.id}">${esc(p.name)}</a></h3>
           <p class="slide__pitch">${esc(p.pitch)}</p>
         </div>
         <div class="slide__side">
           <p class="fact">${esc(p.fact)}</p>
           <p class="slide__role">${esc(p.role)}</p>
-          <a class="btn btn--solid" href="${p.id}.html">View project ${arrow}</a>
+          <a class="btn btn--solid" href="${p.id}">View project ${arrow}</a>
         </div>
       </div>
     </article>`;
@@ -169,7 +169,7 @@ function home() {
     <div class="hero__stage">
       <canvas class="hero__canvas" data-morph="${esc(JSON.stringify(shapes))}" aria-hidden="true"></canvas>
       <div class="hero__now" data-morph-now hidden>
-        <p><a href="${shapes[0].id}.html">${esc(shapes[0].name)}</a></p>
+        <p><a href="${shapes[0].id}">${esc(shapes[0].name)}</a></p>
         <p class="hero__pick">${shapes.map((s) => `<button type="button" data-morph-pick="${s.id}" style="--dot:${s.color}" aria-label="Show ${esc(s.name)}" aria-pressed="false"></button>`).join("")}</p>
       </div>
     </div>
@@ -239,7 +239,7 @@ function home() {
   <ol class="path">
     ${timeline.map((t) => `<li>
       <p class="label">${esc(t.when)}</p>
-      <h3>${t.to ? `<a href="${t.to}.html">${esc(t.what)}</a>` : esc(t.what)}</h3>
+      <h3>${t.to ? `<a href="${t.to}">${esc(t.what)}</a>` : esc(t.what)}</h3>
       <p>${esc(t.detail)}</p>
     </li>`).join("\n    ")}
   </ol>
@@ -359,7 +359,7 @@ ${(p.notes || []).map((n) => `
 </article>
 
 <nav class="wrap next" aria-label="Next project">
-  <a href="${next.id}.html" style="${theme(next)}">
+  <a href="${next.id}" style="${theme(next)}">
     <span class="label">Next project</span>
     <span class="next__title">${esc(next.name)}</span>
     <span class="next__kind">${esc(next.kind)} · ${esc(next.year)} ${arrow}</span>
