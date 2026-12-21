@@ -330,13 +330,13 @@ a.lead__item:hover .fig { color: var(--accent); }
 .play__keys { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
 .play__keys dt { font: 600 0.66rem var(--slab); letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent); }
 .play__keys dd { font-size: 0.95rem; font-weight: 700; }
-/* The frame is too small to play in on phones and tablets. A game with touch controls fills the screen there instead. */
-.btn--touch { display: none; }
+/* The frame is too small to play in on phones and tablets: a game with touch controls keeps its frame there, and its button
+   fills the screen with the game instead. A keyboard-only game has no place on those, so its section and button go. */
 .play__full { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #141414; }
 .play__full iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .play__full .lightbox__btn { position: absolute; top: calc(0.5rem + env(safe-area-inset-top)); right: calc(0.5rem + env(safe-area-inset-right)); z-index: 1; border-radius: 50%; opacity: 0.75; }
 .is-playing { overflow: hidden; }
-@media (hover: none) and (pointer: coarse) { .play, .btn--play { display: none; } .btn--touch { display: inline-flex; } }
+@media (hover: none) and (pointer: coarse) { .play:not(.has-touch), .btn--play:not(.has-touch) { display: none; } }
 
 /* Playable versions ------------------------------------------------ */
 .toy .block__head { position: static; }

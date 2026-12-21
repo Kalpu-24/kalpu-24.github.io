@@ -235,7 +235,7 @@ projects.forEach((p, i) => {
     <p class="eyebrow fade">${esc(p.kind)} · ${esc(p.year)}</p>
     ${pair(p.name, p.fact, "h1", "pair--xl")}
     <p class="lede fade">${esc(p.pitch)}</p>
-    <div class="actions late">${p.play ? btn("Play now", "#play", "btn--solid btn--play") : ""}${p.play?.touch ? `<a class="btn btn--solid btn--touch" id="play-touch" href="${esc(p.play.url)}"${ext(p.play.url)} data-embed="${esc(p.play.embed)}">Play now ${arrow}</a>` : ""}${p.links.map((l, k) => btn(l.label, l.url, k ? "btn--quiet" : "")).join("")}</div>
+    <div class="actions late">${p.play ? btn("Play now", "#play", `btn--solid btn--play${p.play.touch ? " has-touch" : ""}`) : ""}${p.links.map((l, k) => btn(l.label, l.url, k ? "btn--quiet" : "")).join("")}</div>
     ${p.video ? `<p class="phero__note late">${esc(p.video.caption)} Tap the phone to pause.</p>` : ""}
   </div>
   ${p.video
@@ -260,7 +260,7 @@ projects.forEach((p, i) => {
   ${p.stats.map((s) => `<div class="number">${figure(s.v)}<span>${esc(s.l)}</span></div>`).join("\n  ")}
 </section>
 
-${p.play ? `<section class="block wrap scene play" id="play">
+${p.play ? `<section class="block wrap scene play${p.play.touch ? " has-touch" : ""}" id="play">
   <span class="ln"></span>
   <div class="block__head">${pair("Play it", "right here")}<p>${esc(p.play.text)}</p></div>
   <div class="play__stage" id="play-stage">
