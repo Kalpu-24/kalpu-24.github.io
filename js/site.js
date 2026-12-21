@@ -214,19 +214,20 @@
     return { game, wait };
   };
 
+  // On phones and tablets (where only a game with touch controls shows its frame) the game covers the whole screen instead.
   const playGo = $("#play-go");
+  const touch = matchMedia("(hover: none) and (pointer: coarse)");
   playGo?.addEventListener("click", (e) => {
     if (!playHere(e)) return;
+    if (touch.matches) return playFull();
     const { game, wait } = loadGame(playGo.dataset.embed);
     playGo.replaceWith(wait);
     $("#play-stage .frame__pic").append(game);
   });
 
-  /* On phones and tablets the game covers the whole screen, with a button to leave it. */
-  const playTouch = $("#play-touch");
-  playTouch?.addEventListener("click", async (e) => {
-    if (!playHere(e)) return;
-    const { game, wait } = loadGame(playTouch.dataset.embed);
+  /* The whole-screen game, with a button to leave it. */
+  const playFull = async () => {
+    const { game, wait } = loadGame(playGo.dataset.embed);
     const full = document.createElement("div");
     full.className = "play__full";
     full.setAttribute("role", "dialog");
@@ -241,7 +242,7 @@
       if (document.fullscreenElement) document.exitFullscreen();
       full.remove();
       root.classList.remove("is-playing");
-      playTouch.focus();
+      playGo.focus();
     });
     full.append(wait, close);
     document.body.append(full);
@@ -255,7 +256,7 @@
     await Promise.race([turn().catch(() => {}), new Promise((go) => setTimeout(go, 1500))]);
     // Last, so the game starts at its final size and on a phone that is already sideways.
     wait.after(game);
-  });
+  };
 
   /* ---- Screenshot viewer ------------------------------------------------- */
   const box = $("#lightbox");

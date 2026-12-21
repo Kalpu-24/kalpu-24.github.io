@@ -293,7 +293,7 @@ export const projects = [
     play: {
       embed: "https://itch.io/embed-upload/21611286?color=141414",
       url: "https://kryoxx-studio.itch.io/the-gravity-flip",
-      touch: true, // has touch controls: phones and tablets get a button that plays it full screen
+      touch: true, // has touch controls: phones and tablets keep the frame, and its button plays it full screen
       shot: 1,
       text: "The full game, running in your browser on WebGPU. It runs best in Chrome or Edge on a computer. The first start downloads the game, then your browser keeps it.",
       controls: [["A / D", "Move"], ["Space", "Jump"], ["E", "Turn 90° clockwise"], ["Q", "Turn 90° back"], ["F", "Flip 180°"]], // source: FlipPlayerController.cpp, IMC_ThirdPersonControls
