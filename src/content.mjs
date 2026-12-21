@@ -28,11 +28,12 @@ export const profile = {
     { label: "itch.io", url: "https://kryoxx-studio.itch.io/" },
     { label: "Telegram", url: "https://t.me/kalpu_24" },
   ],
+  // The line under the headline at the top of the home page.
+  lede: "Minesweeper you walk through. Snake in your wallpaper. Gravity that flips. That kind of thing.",
   about: {
-    punch: "A game developer figuring it out, one idea at a time.",
+    punch: "I'm Kalp, and I like turning game ideas into things you can play.",
     paragraphs: [
-      "I didn't start building things because I had a plan. I just couldn't stop thinking about how cool it would be if this existed.",
-      "I make things out of curiosity, emotion, and the hope that someone out there will feel something too. My solo work goes out under the name Kryoxx Studio.",
+      "Mostly in Unreal Engine, with C++ and Blueprints. My own games go out as Kryoxx Studio.",
     ],
   },
 };
@@ -44,14 +45,14 @@ export const headlineStats = [
   { v: "7k+", l: "Google Play installs", to: "snakewall" },
 ];
 
-/* Experience and education, newest first. */
+/* Experience and education, oldest first. */
 export const timeline = [
-  { when: "Jan 2026 – present", what: "Programmer, Shortgun Games", detail: "Inventory, settings and UI on Roll 'Em Out, a four-player co-op adventure on Steam.", to: "rollemout" },
   { when: "2022 – 2026", what: "B.Tech, Computer Science and Engineering", detail: "Uka Tarsadia University, Gujarat." },
-  { when: "Aug 2025", what: "Overall winner, Druid Mechanics Game Jam 2025", detail: "Boom Corp., designed, built and released solo in nine days.", to: "boomcorp" },
-  { when: "May 2025", what: "Released The Gravity Flip", detail: "A ten-level gravity platformer in C++, on itch.io.", to: "tgf" },
-  { when: "2025", what: "Unreal Engine 5 – Gameplay Ability System – Top Down RPG", detail: "Udemy course, completed as AuraRPG on a newer engine version than the course used.", to: "aurarpg" },
   { when: "Jan 2025", what: "Published SnakeWall on Google Play", detail: "An open-source Android live wallpaper you can play.", to: "snakewall" },
+  { when: "Jan – Apr 2025", what: "Unreal Engine 5 – Gameplay Ability System – Top Down RPG", detail: "Udemy course, completed as AuraRPG on a newer engine version than the course used.", to: "aurarpg" },
+  { when: "May 2025", what: "Released The Gravity Flip", detail: "A ten-level gravity platformer in C++, on itch.io.", to: "tgf" },
+  { when: "Aug 2025", what: "Overall winner, Druid Mechanics Game Jam 2025", detail: "Boom Corp., designed, built and released solo in nine days.", to: "boomcorp" },
+  { when: "Jan – Dec 2026", what: "Programmer, Shortgun Games", detail: "Inventory, settings and UI on Roll 'Em Out, a four-player co-op adventure on Steam.", to: "rollemout" },
 ];
 
 /*
@@ -76,11 +77,13 @@ export const skills = [
   { id: "java", label: "Java", parent: "android", in: ["snakewall"] },
   { id: "wallpaper", label: "WallpaperService and Canvas", parent: "java", in: ["snakewall"] },
 
-  { id: "ship", label: "Shipping", in: ["rollemout", "boomcorp", "tgf", "snakewall"] },
+  { id: "ship", label: "Release", in: ["rollemout", "boomcorp", "tgf", "snakewall"] },
   { id: "stores", label: "Steam, itch.io, Google Play", parent: "ship", in: ["rollemout", "boomcorp", "tgf", "snakewall"] },
   { id: "perf", label: "Build size and performance passes", parent: "ship", in: ["boomcorp", "tgf"] },
-  { id: "git", label: "Git, Git LFS, GitHub Actions", parent: "ship", in: ["boomcorp", "snakewall"] },
-  { id: "art", label: "Blender, Photoshop", parent: "ship", in: ["boomcorp", "tgf"] },
+
+  { id: "tools", label: "Tools", in: ["boomcorp", "tgf", "snakewall"] },
+  { id: "git", label: "Git, Git LFS, GitHub Actions", parent: "tools", in: ["boomcorp", "snakewall"] },
+  { id: "art", label: "Blender, Photoshop", parent: "tools", in: ["boomcorp", "tgf"] },
 ];
 
 export const projects = [

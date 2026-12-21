@@ -153,7 +153,7 @@ page({
   <div class="hero__text">
     <p class="eyebrow fade">${esc(profile.name)} · ${esc(profile.role)}</p>
     ${pair(headA, headB, "h1", "pair--xl")}
-    <p class="lede fade">${esc(profile.about.punch)}</p>
+    <p class="lede fade">${esc(profile.lede)}</p>
     <div class="actions late">${btn("See the work", "#work")}</div>
   </div>
   <div class="hero__orn late" aria-hidden="true">${orn}</div>
@@ -203,7 +203,7 @@ page({
 <section class="path wrap scene" id="path">
   <div class="path__head">${pair("The path", "so far")}<span class="late">${orn}</span></div>
   <ol class="path__list">
-    ${timeline.map((t) => `<li><span class="path__when">${esc(t.when)}</span><div><strong>${t.to ? `<a href="${t.to}">${esc(t.what)}</a>` : esc(t.what)}</strong><p>${esc(t.detail)}</p></div></li>`).join("\n    ")}
+    ${timeline.map((t, i) => `<li style="--i:${i}"${/present/i.test(t.when) ? ` class="is-now"` : ""}><span class="path__when">${esc(t.when)}</span><div><strong>${t.to ? `<a href="${t.to}">${esc(t.what)}</a>` : esc(t.what)}</strong><p>${esc(t.detail)}</p></div></li>`).join("\n    ")}
   </ol>
 </section>
 
